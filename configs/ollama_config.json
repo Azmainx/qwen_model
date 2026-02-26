@@ -1,0 +1,56 @@
+{
+  "model": {
+    "name": "llama2",
+    "version": "latest",
+    "parameters": {
+      "num_predict": 256,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 40,
+      "repeat_penalty": 1.1,
+      "context_length": 4096,
+      "num_threads": 8,
+      "num_gpu": 1
+    }
+  },
+  "api": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "workers": 4,
+    "timeout": 300,
+    "max_retries": 3,
+    "log_level": "INFO"
+  },
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "timeout": 300,
+    "retry_attempts": 3,
+    "retry_delay": 1.0,
+    "ipex_enabled": true,
+    "ipex_path": "C:\\ollama-ipex-llm-2.3.0b20250725-win",
+    "models_path": "C:\\Users\\user\\.ollama\\models"
+  },
+  "embedding": {
+    "model": "nomic-embed-text",
+    "dimension": 768,
+    "batch_size": 32
+  },
+  "rag": {
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "num_results": 5,
+    "similarity_threshold": 0.3,
+    "vector_store_path": "./vector_store"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "logs/ollama_api.log"
+  },
+  "security": {
+    "api_key_required": true,
+    "api_key_header": "X-Token",
+    "cors_enabled": true,
+    "allowed_origins": ["http://localhost:3000", "http://localhost:8000"]
+  }
+}

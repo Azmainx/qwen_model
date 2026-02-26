@@ -1,0 +1,55 @@
+# Docker Compose file for easy orchestration
+# NOTE: For Windows with IPEX acceleration, you should run Ollama separately using:
+#   configs/run_ipex_ollama.ps1 or configs/run_ipex_ollama.bat
+
+version: '3.8'
+
+services:
+  # Option 1: Use existing IPEX installation (recommended for Windows)
+  # Start Ollama separately using the PowerShell/batch scripts
+  
+  # Option 2: Use Docker Ollama (if you don't have IPEX setup)
+  # Uncomment the ollama service below if you want to use Docker
+  #
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: ollama-server
+  #   ports:
+  #     - "11434:11434"
+  #   environment:
+  #     - OLLAMA_HOST=0.0.0.0:11434
+  #   volumes:
+  #     - C:\Users\user\.ollama\models:/root/.ollama/models
+  #   command: serve
+  #   networks:
+  #     - ollama-network
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ollama-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Point to locally running IPEX Ollama server
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - ollama-network
+    restart: unless-stopped
+    # For Windows, use this instead to connect to host Ollama
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  ollama-data:
+
+networks:
+  ollama-network:
+    driver: bridge
